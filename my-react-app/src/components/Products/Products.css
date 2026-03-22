@@ -1,0 +1,473 @@
+/* Import Google Fonts with font-display swap for better performance */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+
+/* Products Section - Optimized */
+.products-section {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  position: relative;
+  overflow: hidden;
+  contain: layout style; /* Improves performance */
+}
+
+/* Optimized background pattern */
+.products-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 20% 40%, rgba(255, 107, 74, 0.03) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 60%, rgba(255, 107, 74, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Section Header */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-subtitle {
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ff6b4a;
+  background: rgba(255, 107, 74, 0.1);
+  padding: 6px 18px;
+  border-radius: 30px;
+  display: inline-block;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.section-header h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  color: #1a1a2e;
+  margin-bottom: 15px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Optimized underline animation */
+.section-header h1::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(90deg, #ff6b4a, #ff8a6a);
+  border-radius: 4px;
+}
+
+.section-header p {
+  font-size: 1.1rem;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  color: #666;
+  max-width: 600px;
+  margin: 25px auto 0;
+  line-height: 1.6;
+}
+
+/* Products Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 20px;
+}
+
+/* Product Card - Optimized */
+.product-card {
+  background: white;
+  border-radius: 24px;
+  padding: 45px 30px;
+  text-align: center;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 107, 74, 0.1);
+  will-change: transform;
+  contain: content; /* Improves performance */
+}
+
+/* Optimized glow effect - removed expensive transition */
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 107, 74, 0.05), transparent);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.product-card:hover::before {
+  left: 100%;
+}
+
+/* Popular Card Styling */
+.product-card.popular {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(255, 107, 74, 0.2);
+  border: 2px solid #ff6b4a;
+  background: linear-gradient(135deg, #ffffff 0%, #fffaf8 100%);
+}
+
+.product-card.popular:hover {
+  transform: scale(1.05) translateY(-8px);
+  box-shadow: 0 30px 50px rgba(255, 107, 74, 0.25);
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Popular Badge - Optimized animation */
+.popular-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #ff6b4a, #ff8a6a);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  animation: pulse 2s infinite;
+  box-shadow: 0 4px 12px rgba(255, 107, 74, 0.3);
+  will-change: transform;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Optimized Card Icon */
+.card-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  transition: transform 0.3s ease;
+  position: relative;
+  will-change: transform;
+}
+
+.card-icon::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: inherit;
+  z-index: -1;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .card-icon::after {
+  transform: scale(1.1);
+}
+
+.card-icon span {
+  font-size: 2.2rem;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+.product-card:hover .card-icon span {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Product Name */
+.product-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  color: #1a1a2e;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.product-card:hover .product-name {
+  background: linear-gradient(135deg, #ff6b4a, #ff8a6a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Price Container */
+.price-container {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px dashed rgba(255, 107, 74, 0.2);
+}
+
+.price {
+  font-size: 2.8rem;
+  font-weight: 800;
+  font-family: 'Poppins', sans-serif;
+  color: #ff6b4a;
+  margin-right: 8px;
+}
+
+.original-price {
+  font-size: 1rem;
+  font-family: 'Roboto', sans-serif;
+  color: #999;
+  text-decoration: line-through;
+  margin-right: 5px;
+}
+
+.duration {
+  font-size: 0.9rem;
+  font-family: 'Roboto', sans-serif;
+  color: #888;
+}
+
+/* Features List - Optimized */
+.features-list {
+  text-align: left;
+  margin: 30px 0;
+  padding: 0;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 0.95rem;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  color: #555;
+  transition: transform 0.3s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+  will-change: transform;
+}
+
+.product-card:hover .feature-item {
+  transform: translateX(5px);
+}
+
+.check-mark {
+  color: #ff6b4a;
+  font-weight: 700;
+  font-size: 1rem;
+  min-width: 22px;
+  width: 22px;
+  height: 22px;
+  background: rgba(255, 107, 74, 0.1);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.feature-item:hover .check-mark {
+  background: #ff6b4a;
+  color: white;
+}
+
+/* Buy Button - Optimized */
+.buy-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-top: 15px;
+  border: 2px solid;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Simplified hover effect for better performance */
+.buy-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 107, 74, 0.3);
+}
+
+.buy-btn.popular-btn:hover {
+  box-shadow: 0 8px 25px rgba(255, 107, 74, 0.4);
+}
+
+.buy-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+  
+  .product-card.popular {
+    transform: scale(1);
+  }
+  
+  .product-card.popular:hover {
+    transform: translateY(-8px);
+  }
+  
+  .product-card {
+    padding: 35px 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .products-section {
+    padding: 60px 15px;
+  }
+  
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+  
+  .product-card {
+    padding: 35px 25px;
+  }
+  
+  .product-card.popular {
+    transform: scale(1);
+  }
+  
+  .section-header {
+    margin-bottom: 40px;
+  }
+  
+  .section-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .section-header p {
+    font-size: 1rem;
+    padding: 0 20px;
+  }
+  
+  .product-name {
+    font-size: 1.6rem;
+  }
+  
+  .price {
+    font-size: 2.3rem;
+  }
+  
+  .card-icon {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .card-icon span {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-section {
+    padding: 50px 15px;
+  }
+  
+  .product-card {
+    padding: 30px 20px;
+  }
+  
+  .card-icon {
+    width: 65px;
+    height: 65px;
+  }
+  
+  .card-icon span {
+    font-size: 1.6rem;
+  }
+  
+  .product-name {
+    font-size: 1.4rem;
+  }
+  
+  .price {
+    font-size: 2rem;
+  }
+  
+  .feature-item {
+    font-size: 0.85rem;
+    padding: 8px 0;
+  }
+  
+  .buy-btn {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+  
+  .popular-badge {
+    top: 15px;
+    right: 15px;
+    padding: 4px 12px;
+    font-size: 10px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth scroll offset */
+#products {
+  scroll-margin-top: 80px;
+}
+
+/* Performance optimizations */
+.product-card,
+.buy-btn,
+.card-icon {
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
